@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff8fa">
+<meta name="description" content="A little birthday wish made with love, just for Samar.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A Little Wish for Samar">
+<meta property="og:description" content="A little birthday wish made with love, just for Samar.">
+<meta name="twitter:card" content="summary">
+<title>A Little Wish for Samar</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+:root{--pink:#e8a9ba;--rose:#bd718a;--ink:#674d58;--cream:#fff9fa;--pale:#f9e8ed}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100vh;color:var(--ink);font-family:'Cairo',sans-serif;background:radial-gradient(ellipse at 15% 12%,#fff 0,transparent 35%),radial-gradient(ellipse at 85% 80%,#f8dfe7 0,transparent 35%),linear-gradient(135deg,#fffaf9,#fcecf1 55%,#fff8fa);overflow-x:hidden}
+body.locked{overflow:hidden}
+.gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 35%,#fff 0,#fff8fa 48%,#f8e4eb 100%);transition:opacity 1.05s cubic-bezier(.22,1,.36,1),visibility 1.05s ease}
+.gate.closed{opacity:0;visibility:hidden;pointer-events:none}
+.gate-card{width:min(100%,460px);padding:42px 25px 34px;text-align:center;border:1px solid #edcbd5;border-radius:30px;background:#ffffffc9;box-shadow:0 20px 70px #b8798f22,inset 0 0 35px #fff;transition:transform 1s cubic-bezier(.22,1,.36,1),opacity .8s ease}
+.gate.closed .gate-card{transform:translateY(-18px) scale(.97);opacity:0}
+.gate-flower{font-size:43px;margin-bottom:14px}
+.gate-kicker{font:italic 12px 'Playfair Display',serif;letter-spacing:3px;color:#bd8194;direction:ltr}
+.gate-card h2{font:30px 'Amiri',serif;color:#a9667d;margin:14px 0 5px}
+.gate-card p{font:17px 'Amiri',serif;color:#987786;margin:0}
+.gate-envelope{width:118px;height:82px;margin:28px auto 26px;position:relative;border-radius:9px;background:linear-gradient(145deg,#f6cbd6,#e8a9ba);box-shadow:0 12px 22px #c7839a35;overflow:visible}
+.gate-envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(35deg,transparent 49%,#fbe5eb 50%) left bottom/50% 100% no-repeat,linear-gradient(-35deg,transparent 49%,#f7dce4 50%) right bottom/50% 100% no-repeat;border-radius:0 0 9px 9px}
+.gate-envelope:after{content:"";position:absolute;left:0;right:0;top:0;margin:auto;width:0;height:0;border-left:59px solid transparent;border-right:59px solid transparent;border-top:45px solid #f9dce4;filter:drop-shadow(0 2px 1px #d996aa)}
+.seal{position:absolute;z-index:2;left:50%;top:43px;transform:translate(-50%,-50%);width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#d995aa,#b85f7b);border:2px solid #f9e5eb;color:#fff;font:600 19px 'Playfair Display',serif;box-shadow:0 3px 8px #9f526b55;direction:ltr}
+.gate-foot{font:italic 11px 'Playfair Display',serif;letter-spacing:2px;color:#c49aa8;margin-top:22px;direction:ltr}
+
+.site-hidden{visibility:hidden;opacity:0;transform:translateY(20px);transition:opacity 1.1s cubic-bezier(.22,1,.36,1),transform 1.1s cubic-bezier(.22,1,.36,1),visibility 1.1s ease}
+.site-visible{visibility:visible;opacity:1;transform:translateY(0)}
+.story-step{opacity:0;transform:translateY(16px);transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
+.site-visible .story-step{opacity:1;transform:translateY(0)}
+.site-visible .story-step:nth-child(1){transition-delay:.18s}
+.site-visible .story-step:nth-child(2){transition-delay:.32s}
+.site-visible .story-step:nth-child(3){transition-delay:.46s}
+.site-visible .story-step:nth-child(4){transition-delay:.6s}
+.site-visible .story-step:nth-child(5){transition-delay:.74s}
+.site-visible .story-step:nth-child(6){transition-delay:.88s}
+
+body:before,body:after{content:"";position:fixed;width:280px;height:280px;border:1px solid #edc6d1;border-radius:50%;opacity:.35;pointer-events:none}
+body:before{top:-170px;right:-100px;box-shadow:0 0 0 18px #fff5f7,0 0 0 19px #edc6d1,0 0 0 38px #fff5f7,0 0 0 39px #edc6d1}
+body:after{bottom:-190px;left:-100px;box-shadow:0 0 0 18px #fff5f7,0 0 0 19px #edc6d1,0 0 0 38px #fff5f7,0 0 0 39px #edc6d1}
+
+.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.petal{position:absolute;top:-36px;color:#d88fa5;opacity:0;will-change:transform,opacity;animation:petalDrift var(--dur,18s) linear var(--delay,0s) infinite}
+@keyframes petalDrift{
+  0%{opacity:0;transform:translate3d(0,-20px,0) rotate(0deg)}
+  12%{opacity:var(--peak,.45)}
+  50%{transform:translate3d(var(--sway,45px),52vh,0) rotate(calc(var(--rot,260deg) * .5))}
+  88%{opacity:var(--peak,.45)}
+  100%{opacity:0;transform:translate3d(calc(var(--sway,45px) * -0.4),108vh,0) rotate(var(--rot,260deg))}
+}
+
+.sparkle{position:absolute;width:var(--sz,6px);height:var(--sz,6px);border-radius:50%;background:radial-gradient(circle,#fff 0%,#ffe7ef 48%,transparent 75%);box-shadow:0 0 10px #fff4f8,0 0 18px #f4c6d5;opacity:0;will-change:transform,opacity;animation:sparkleTwinkle var(--sdur,5.5s) ease-in-out var(--sdelay,0s) infinite}
+@keyframes sparkleTwinkle{
+  0%,100%{opacity:0;transform:scale(.45)}
+  45%{opacity:var(--sopacity,.72);transform:scale(1.15)}
+  75%{opacity:.22;transform:scale(.85)}
+}
+
+body.locked .audio-toggle{opacity:0;pointer-events:none}\n.audio-toggle{position:fixed;top:16px;left:16px;z-index:25;opacity:1;transition:opacity .7s ease;padding:9px 15px;font-size:13px;background:#ffffffd9;color:#a9667d;border:1px solid #ecc6d2;box-shadow:0 6px 18px #c7839a24}
+.audio-toggle:hover{background:#fff}
+.utility-actions{position:fixed;top:16px;left:16px;z-index:25;display:flex;gap:8px;align-items:center}
+.utility-actions .audio-toggle{position:static}
+.utility-btn{padding:9px 13px;background:#ffffffd9;color:#a9667d;border:1px solid #ecc6d2;box-shadow:0 6px 18px #c7839a24;font-size:17px}
+.utility-btn:hover{background:#fff}
+body.locked .utility-actions{opacity:0;pointer-events:none}
+.share-btn{margin-top:12px;padding:10px 20px;font-size:13px}
+.cake-signature{position:relative;z-index:2;margin:18px auto 0;color:#b17b8e;font:italic 15px 'Playfair Display',serif;direction:ltr}
+body.wish-made{background:radial-gradient(ellipse at 50% 35%,#fff 0,#fff8fa 48%,#f5e0e8 100%);transition:background 1.4s ease}
+@media(max-width:480px){.utility-actions{top:12px;left:12px;gap:6px}.utility-btn{padding:8px 11px;font-size:15px}.audio-toggle{padding:8px 12px;font-size:12px}}
+
+/* Shared Scene Wrapper Transitions */
+.stage-view{position:relative;z-index:2;max-width:740px;margin:auto;padding:28px 20px 60px;text-align:center;transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1),visibility .75s ease}
+.stage-view.scene-exit{opacity:0;transform:translateY(-14px) scale(.985);visibility:hidden;pointer-events:none}
+
+.topline{font:italic 14px 'Playfair Display',serif;letter-spacing:3px;color:#b77b8d;margin-top:18px}
+.flower{font-size:34px;margin:18px 0 4px;filter:drop-shadow(0 4px 7px #e8b9c7)}
+h1{font:600 clamp(42px,9vw,76px) 'Playfair Display',serif;color:#bd718a;margin:4px 0 0;direction:ltr;text-shadow:0 5px 20px #eac5d0}
+.subtitle{font:24px 'Amiri',serif;color:#876574;margin:8px 0 18px}
+.rule{width:90px;height:1px;background:#d9a6b5;margin:22px auto;position:relative}
+.rule:after{content:"♡";position:absolute;top:-14px;left:37px;background:#fff8fa;padding:0 8px;color:#c47d94}
+.card{max-width:570px;margin:26px auto;background:#ffffffb8;border:1px solid #f0d5dd;border-radius:28px;padding:28px 24px;box-shadow:0 18px 55px #c88fa51c,inset 0 0 25px #fff;transition:transform .8s cubic-bezier(.22,1,.36,1),box-shadow .8s ease}
+.eyebrow{font:italic 13px 'Playfair Display',serif;letter-spacing:2px;color:#c08498;direction:ltr}
+button{border:0;border-radius:999px;padding:13px 25px;background:linear-gradient(135deg,#d995aa,#bf718a);color:white;font:600 15px 'Cairo',sans-serif;box-shadow:0 8px 20px #c7839a40;cursor:pointer;transition:.25s ease}
+button:hover{transform:translateY(-2px);box-shadow:0 12px 25px #c7839a55}
+button.secondary{background:#fff;color:#b66f86;border:1px solid #e7bdc9;box-shadow:none}
+
+/* Dedicated Stages (Scene 2: Letter, Scene 3: Cake) */
+.sub-stage{display:none;opacity:0;transform:translateY(22px);padding-top:54px;padding-bottom:68px}
+.sub-stage.mounted{display:block}
+.sub-stage.active{opacity:1;transform:translateY(0)}
+.stage-top-nav{display:flex;justify-content:flex-start;margin-bottom:14px}
+.back-btn{padding:9px 18px;font-size:13px}
+.stage-title{font:30px 'Amiri',serif;color:#a9667d;margin:0 0 22px}
+
+.letter-paper{max-width:600px;margin:0 auto;background:#ffffffd6;border:1px solid #f0d5dd;border-radius:30px;padding:32px 26px;box-shadow:0 20px 60px #c88fa522,inset 0 0 28px #fff;text-align:right}
+#typedText{font:22px/2.2 'Amiri',serif;color:#6c515f;word-break:break-word;min-height:140px}
+#typedText.typing:after{content:' ';display:inline-block;width:2px;height:1em;background:#bd718a;vertical-align:middle;animation:blink .8s steps(2,start) infinite}
+#typedText:not(.typing):after{display:none}
+.letter-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px dashed #edd2db}
+
+/* Next Step Button after letter completes */
+.next-cake-wrap{display:none;margin-top:26px;opacity:0;transform:translateY(14px);transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1)}
+.next-cake-wrap.mounted{display:block}
+.next-cake-wrap.show{opacity:1;transform:translateY(0)}
+.open-cake-btn{padding:14px 30px;font-size:16px;background:linear-gradient(135deg,#e29eb3,#bd6d87);box-shadow:0 10px 26px #c7839a4d}
+
+@keyframes blink{to{visibility:hidden}}
+@keyframes appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.footer{margin-top:38px;color:#b38b99;font:italic 13px 'Playfair Display',serif;direction:ltr}
+
+/* Enlarged Korean Minimalist Bento Cake (Scene 3 Centerpiece Card) */
+.birthday-cake{
+  margin:10px auto 20px;
+  max-width:500px;
+  padding:38px 26px 34px;
+  border-radius:34px;
+  background:#ffffffde;
+  border:1px solid #f0d5dd;
+  box-shadow:0 24px 65px #c88fa526,inset 0 0 32px #fff;
+  position:relative;
+  overflow:hidden;
+  transition:box-shadow .9s ease,border-color .9s ease;
+}
+.birthday-cake.celebrating{
+  border-color:#e9b7c7;
+  box-shadow:0 26px 75px #d48ba438,inset 0 0 38px #fff5f8;
+}
+
+.cake-celebration-layer{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:1;
+}
+.wish-float{
+  position:absolute;
+  bottom:34%;
+  left:50%;
+  color:#d47e9b;
+  opacity:0;
+  will-change:transform,opacity;
+  animation:wishFloatUp var(--wdur,2.6s) cubic-bezier(.22,1,.36,1) var(--wdelay,0s) forwards;
+}
+@keyframes wishFloatUp{
+  0%{opacity:0;transform:translate3d(0,10px,0) scale(.55) rotate(0deg)}
+  20%{opacity:.92}
+  80%{opacity:.78}
+  100%{opacity:0;transform:translate3d(var(--wx,0px),var(--wy,-150px),0) scale(1.15) rotate(var(--wrot,18deg))}
+}
+
+.cake-scene{
+  height:285px;
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+}
+.bento-board{
+  position:absolute;
+  bottom:16px;
+  width:310px;
+  height:24px;
+  border-radius:999px;
+  background:linear-gradient(180deg,#fff,#f5e4ea);
+  border:1px solid #edd2db;
+  box-shadow:0 12px 24px #c98fa52e;
+}
+.bento-cake{
+  position:relative;
+  bottom:36px;
+  width:236px;
+  height:142px;
+  border-radius:34px 34px 24px 24px;
+  background:linear-gradient(180deg,#fffcfd 0%,#fceef3 62%,#f4d7e1 100%);
+  border:1px solid #f3dce4;
+  box-shadow:0 14px 28px #c7839a28,inset 0 8px 16px #fff;
+}
+.bento-icing-lip{
+  position:absolute;
+  top:22px;
+  left:0;
+  right:0;
+  height:24px;
+  background:linear-gradient(180deg,#fff,#fae7ee);
+  border-bottom:1px solid #f2d5df;
+  border-radius:32px 32px 18px 18px;
+  opacity:.92;
+}
+.bento-monogram{
+  position:absolute;
+  top:48px;
+  left:50%;
+  transform:translateX(-50%);
+  font:italic 600 44px 'Playfair Display',serif;
+  color:#b96c87;
+  direction:ltr;
+  letter-spacing:1.5px;
+  text-shadow:0 1px 0 #fff;
+}
+.bento-flower{
+  position:absolute;
+  bottom:14px;
+  right:24px;
+  font-size:27px;
+  filter:drop-shadow(0 3px 4px #d9a7b6);
+  transform:rotate(-8deg);
+}
+.bento-dot{
+  position:absolute;
+  bottom:21px;
+  left:30px;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#e4a7ba;
+  opacity:.78;
+}
+
+.cake-candle{
+  position:absolute;
+  bottom:176px;
+  width:12px;
+  height:44px;
+  border-radius:999px;
+  background:linear-gradient(180deg,#fff7fa,#e9b1c2);
+  border:1px solid #dfb0c0;
+  box-shadow:0 2px 6px #d496aa2e;
+  z-index:4;
+}
+.flame-button{
+  position:absolute;
+  bottom:214px;
+  z-index:5;
+  border:0;
+  background:transparent;
+  padding:0;
+  width:48px;
+  height:50px;
+  cursor:pointer;
+  box-shadow:none;
+  display:grid;
+  place-items:center;
+}
+.flame-button:hover{transform:scale(1.06);box-shadow:none}
+.flame-halo{
+  position:absolute;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,214,138,.45) 0%,rgba(255,190,120,.14) 52%,transparent 75%);
+  animation:haloPulse 1.8s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+.flame-button.blown .flame-halo{display:none}
+.cake-flame{
+  position:relative;
+  display:block;
+  width:17px;
+  height:26px;
+  border-radius:60% 40% 55% 45%;
+  background:radial-gradient(ellipse at 50% 70%,#fff9d2 0 24%,#ffc66b 50%,#ef8f62 80%);
+  filter:drop-shadow(0 0 10px #ffc56a) drop-shadow(0 0 18px #ffd78e);
+  animation:flicker 1.1s ease-in-out infinite alternate;
+}
+.flame-button.blown .cake-flame{display:none}
+.smoke{
+  position:absolute;
+  bottom:226px;
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:#e4d3da;
+  opacity:0;
+  pointer-events:none;
+  z-index:4;
+}
+.smoke.rise{animation:smokeUp 1.8s ease-out forwards}
+@keyframes smokeUp{0%{opacity:.68;transform:translate(0,0) scale(.65)}100%{opacity:0;transform:translate(16px,-54px) scale(2.3)}}
+@keyframes flicker{from{transform:rotate(-3.5deg) scale(.96)}to{transform:rotate(3.5deg) scale(1.05)}}
+@keyframes haloPulse{from{opacity:.65;transform:scale(.9)}to{opacity:1;transform:scale(1.14)}}
+
+.cake-caption{
+  position:relative;
+  z-index:2;
+  font:700 20px 'Amiri',serif;
+  color:#bd718a;
+  margin-top:10px;
+}
+.blow-hint{
+  position:relative;
+  z-index:2;
+  font:18px 'Amiri',serif;
+  color:#987786;
+  margin:10px 0 0;
+}
+.wish-box{
+  display:none;
+  position:relative;
+  z-index:2;
+  margin:16px auto 0;
+  padding:14px 18px;
+  max-width:340px;
+  border-radius:20px;
+  background:linear-gradient(180deg,#fff9fb,#fceef3);
+  border:1px solid #f0d3dc;
+  box-shadow:0 8px 22px #c88fa51c;
+}
+.wish-box.show{
+  display:block;
+  animation:appear .95s cubic-bezier(.22,1,.36,1);
+}
+.wish-message{
+  font:italic 600 26px 'Playfair Display',serif;
+  color:#b86581;
+  direction:ltr;
+  margin:0;
+}
+.wish-sub{
+  font:17px 'Amiri',serif;
+  color:#8f6d7b;
+  margin:4px 0 0;
+}
+.relight-btn{
+  position:relative;
+  z-index:2;
+  display:none;
+  margin:16px auto 0;
+  padding:9px 20px;
+  font-size:13.5px;
+}
+.relight-btn.show{display:inline-block;animation:appear .8s ease}
+
+@media(max-width:480px){
+  .stage-view,.sub-stage{padding:22px 14px 48px}
+  .sub-stage{padding-top:52px}
+  .card,.letter-paper{padding:23px 17px}
+  #typedText{font-size:19.5px}
+  .audio-toggle{top:12px;left:12px;padding:8px 12px;font-size:12px}
+  .birthday-cake{padding:30px 16px 28px;border-radius:28px}
+  .cake-scene{height:255px}
+  .bento-board{width:268px;height:21px;bottom:14px}
+  .bento-cake{width:206px;height:124px;bottom:31px;border-radius:30px 30px 20px 20px}
+  .bento-icing-lip{top:19px;height:20px}
+  .bento-monogram{top:42px;font-size:38px}
+  .bento-flower{bottom:12px;right:20px;font-size:24px}
+  .bento-dot{bottom:18px;left:26px;width:8px;height:8px}
+  .cake-candle{bottom:153px;width:11px;height:39px}
+  .flame-button{bottom:186px;width:44px;height:46px}
+  .smoke{bottom:198px}
+  .wish-message{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body class="locked">
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <div class="gate-flower">🌷</div>
+    <div class="gate-kicker">A LITTLE SURPRISE</div>
+    <h2>مفاجأة صغيرة إلج</h2>
+    <p>لحظة حلوة… لأنج تستاهلين كل الحلو</p>
+    <div class="gate-envelope" aria-label="ظرف وردي مختوم بحرف S"><span class="seal">S</span></div>
+    <button id="enterBtn" type="button">افتحي المفاجأة ♡</button>
+    <div class="gate-foot">MADE JUST FOR YOU</div>
+  </div>
+</div>
+
+<div class="utility-actions" aria-label="أدوات الصفحة">
+  <button class="audio-toggle" id="audioToggle" type="button" aria-label="تشغيل أو إيقاف الموسيقى">♪ الموسيقى: متوقفة</button>
+  <button class="utility-btn" id="fullscreenBtn" type="button" aria-label="ملء الشاشة">⛶</button>
+</div>
+
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<!-- Scene 1: Welcome Intro -->
+<main id="site" class="stage-view site-hidden">
+  <div class="topline story-step">A LITTLE WISH FOR YOU</div>
+  <div class="flower story-step">🌸</div>
+  <h1 class="story-step">Samar</h1>
+  <div class="subtitle story-step">كل عام وإنتِ بألف خير</div>
+  <div class="rule story-step"></div>
+  <section class="card story-step" id="letterCard">
+    <div class="eyebrow">A NOTE, JUST FOR YOU</div>
+    <p style="font:22px 'Amiri',serif;margin:13px 0 20px">قبل لا تبدين، خلي ابتسامتج حاضرة… لأن هذي المفاجأة إلج وحدج ♡</p>
+    <button id="openBtn" type="button">افتحي رسالتج ♡</button>
+  </section>
+  <div class="footer story-step">MADE WITH A LITTLE LOVE · FOR SAMAR</div>
+</main>
+
+<!-- Scene 2: Dedicated Letter Stage -->
+<section class="stage-view sub-stage" id="letterStage" aria-label="واجهة الرسالة">
+  <div class="stage-top-nav">
+    <button class="secondary back-btn" id="backToIntroBtn" type="button">← رجوع للبداية</button>
+  </div>
+  <h2 class="stage-title">رسالة خاصة إلج</h2>
+
+  <article class="letter-paper">
+    <div id="typedText"></div>
+    <div class="letter-actions" id="letterActions">
+      <button class="secondary" id="skipBtn" type="button">إظهار الرسالة كاملة</button>
+      <button class="secondary" id="replayBtn" type="button" style="display:none">إعادة قراءة الرسالة</button>
+    </div>
+  </article>
+
+  <div class="next-cake-wrap" id="nextCakeWrap">
+    <button class="open-cake-btn" id="openCakeBtn" type="button">افتحي الكيكة 🎂</button>
+  </div>
+
+  <div class="footer">MADE WITH A LITTLE LOVE · FOR SAMAR</div>
+</section>
+
+<!-- Scene 3: Dedicated Cake Stage -->
+<section class="stage-view sub-stage" id="cakeStage" aria-label="واجهة كيكة عيد الميلاد">
+  <div class="stage-top-nav">
+    <button class="secondary back-btn" id="backToLetterBtn" type="button">← رجوع للرسالة</button>
+  </div>
+  <h2 class="stage-title">كيكة عيد ميلادج</h2>
+
+  <div class="birthday-cake" id="birthdayCake">
+    <div class="cake-celebration-layer" id="celebrationLayer" aria-hidden="true"></div>
+    <div class="cake-scene">
+      <div class="bento-board"></div>
+      <div class="bento-cake">
+        <div class="bento-icing-lip"></div>
+        <div class="bento-monogram">S</div>
+        <span class="bento-dot"></span>
+        <span class="bento-flower" aria-hidden="true">🌷</span>
+      </div>
+      <div class="cake-candle"></div>
+      <span class="smoke" id="smoke"></span>
+      <button class="flame-button" id="blowCandle" type="button" aria-label="اطفئي شمعة عيد الميلاد">
+        <span class="flame-halo"></span>
+        <span class="cake-flame"></span>
+      </button>
+    </div>
+    <div class="cake-caption">كل عام وانتِ احلى واحلى 😘❤️</div>
+    <p class="blow-hint" id="blowHint">اضغطي على الشمعة حتى تطفينها وتتمنين أمنية 🌷</p>
+    <div class="wish-box" id="wishBox">
+      <p class="wish-message" id="wishMessage">Make a wish, Samar ♡</p>
+      <p class="wish-sub">يا رب تتحقق كل أمنياتج الحلوة 🌸</p>
+    </div>
+    <button class="secondary relight-btn" id="relightBtn" type="button">أشعلي الشمعة مرة ثانية</button>
+    <div class="cake-signature">A little piece of my heart, just for you. ♡</div>
+    <button class="secondary share-btn" id="shareBtn" type="button">مشاركة الرابط ♡</button>
+  </div>
+
+  <div class="footer">MADE WITH A LITTLE LOVE · FOR SAMAR</div>
+</section>
+
+<script>
+const ambientLayer = document.getElementById('petals');
+
+for (let i = 0; i < 24; i++) {
+  const p = document.createElement('span');
+  p.className = 'petal';
+  p.textContent = ['✿', '❀', '♡'][i % 3];
+  const dur = (14 + Math.random() * 16).toFixed(1) + 's';
+  const delay = (-Math.random() * 24).toFixed(1) + 's';
+  const sway = ((Math.random() > 0.5 ? 1 : -1) * (24 + Math.random() * 42)).toFixed(0) + 'px';
+  const rot = ((Math.random() > 0.5 ? 1 : -1) * (180 + Math.random() * 260)).toFixed(0) + 'deg';
+  const peak = (0.28 + Math.random() * 0.26).toFixed(2);
+
+  p.style.left = (Math.random() * 100).toFixed(2) + '%';
+  p.style.fontSize = (12 + Math.random() * 14).toFixed(0) + 'px';
+  p.style.setProperty('--dur', dur);
+  p.style.setProperty('--delay', delay);
+  p.style.setProperty('--sway', sway);
+  p.style.setProperty('--rot', rot);
+  p.style.setProperty('--peak', peak);
+  ambientLayer.appendChild(p);
+}
+
+for (let i = 0; i < 16; i++) {
+  const s = document.createElement('span');
+  s.className = 'sparkle';
+  s.style.left = (4 + Math.random() * 92).toFixed(2) + '%';
+  s.style.top = (6 + Math.random() * 88).toFixed(2) + '%';
+  s.style.setProperty('--sz', (4 + Math.random() * 5).toFixed(1) + 'px');
+  s.style.setProperty('--sdur', (4 + Math.random() * 5).toFixed(1) + 's');
+  s.style.setProperty('--sdelay', (-Math.random() * 8).toFixed(1) + 's');
+  s.style.setProperty('--sopacity', (0.45 + Math.random() * 0.4).toFixed(2));
+  ambientLayer.appendChild(s);
+}
+
+const birthdayMessage = `كل عام وإنتِ بخير سموراتي ❤️
+
+يمكن ما أعرف شلون أوصف كل الكلام اللي بداخلي، بس أعرف إنّي أتمنى الج السعادة وكل شي حلو، لأنج تستاهلين كلشي حلو بهالدنيا.
+
+أتمنى سنتج الجديدة تكون مليانة راحة وفرح، وتحققين بيها كل أمنياتج، حتى الأمنيات اللي بعدج ما حچيتي عنها لأحد. أتمنى أشوفج دائماً بخير ومبتسمة، وما تشوفين من الدنيا غير الأشياء اللي تفرح كلبج.
+
+يمكن الأيام تاخذنا بطرق مختلفة، وتنشغل بينا الحياة، بس تبقى أكو أشخاص نتمنى إلهم الخير من كل كلبنا، مهما مر الوقت ومهما تغيرت الظروف.
+
+وإذا الله سهّل، يجوز ننجمع بهاي السنة، وإذا مو مكتوب، فربج أكيد كاتب إلنا الخير. وبكل الأحوال أتمنى تتوفقين بحياتج وتوصلين لكلشي تتمنيه، وتكون أيامج كلها فرح وراحة بال.
+
+كل عام وإنتِ بألف خير سوسايتي ❤️
+
+Seni hâlâ çok seviyorum. 😘❤️`;
+
+let typingTimer = null;
+let cakeBtnTimer = null;
+let sceneSwitchTimer = null;
+let cakeBtnShown = false;
+let letterStartedOnce = false;
+
+const introMain = document.getElementById('site');
+const letterStage = document.getElementById('letterStage');
+const cakeStage = document.getElementById('cakeStage');
+const nextCakeWrap = document.getElementById('nextCakeWrap');
+
+function renderFormattedText(container, text) {
+  container.textContent = '';
+  const lines = text.split('\n');
+  lines.forEach((line, idx) => {
+    container.appendChild(document.createTextNode(line));
+    if (idx < lines.length - 1) {
+      container.appendChild(document.createElement('br'));
+    }
+  });
+}
+
+function showCakeButtonOnce() {
+  if (cakeBtnShown) return;
+  cakeBtnShown = true;
+  clearTimeout(cakeBtnTimer);
+  nextCakeWrap.classList.add('mounted');
+  cakeBtnTimer = setTimeout(() => {
+    requestAnimationFrame(() => {
+      nextCakeWrap.classList.add('show');
+    });
+  }, 420);
+}
+
+function startTyping() {
+  clearTimeout(typingTimer);
+  const target = document.getElementById('typedText');
+  const skipBtn = document.getElementById('skipBtn');
+  const replayBtn = document.getElementById('replayBtn');
+
+  skipBtn.style.display = 'inline-block';
+  replayBtn.style.display = 'none';
+  target.textContent = '';
+  target.classList.add('typing');
+
+  const chars = Array.from(birthdayMessage);
+  let i = 0;
+
+  function step() {
+    if (i >= chars.length) {
+      target.classList.remove('typing');
+      skipBtn.style.display = 'none';
+      replayBtn.style.display = 'inline-block';
+      showCakeButtonOnce();
+      return;
+    }
+    const ch = chars[i++];
+    if (ch === '\n') {
+      target.appendChild(document.createElement('br'));
+    } else {
+      target.appendChild(document.createTextNode(ch));
+    }
+    const pause = ch === '\n' ? 110 : (/[.،!؟]/.test(ch) ? 65 : 26);
+    typingTimer = setTimeout(step, pause);
+  }
+
+  typingTimer = setTimeout(step, 260);
+}
+
+function switchStage(fromEl, toEl, onAfterEnter) {
+  clearTimeout(sceneSwitchTimer);
+  fromEl.classList.add('scene-exit');
+  fromEl.classList.remove('active');
+
+  sceneSwitchTimer = setTimeout(() => {
+    fromEl.style.display = 'none';
+    fromEl.classList.remove('mounted', 'scene-exit');
+
+    toEl.style.display = '';
+    toEl.classList.add('mounted');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        toEl.classList.add('active', 'site-visible');
+        if (onAfterEnter) onAfterEnter();
+      });
+    });
+  }, 430);
+}
+
+document.getElementById('enterBtn').addEventListener('click', () => {
+  document.getElementById('gate').classList.add('closed');
+  document.body.classList.remove('locked');
+  introMain.classList.remove('site-hidden');
+  setTimeout(() => {
+    introMain.classList.add('site-visible');
+  }, 140);
+  startMusic();
+});
+
+document.getElementById('openBtn').addEventListener('click', () => {
+  switchStage(introMain, letterStage, () => {
+    if (!letterStartedOnce) {
+      letterStartedOnce = true;
+      startTyping();
+    }
+  });
+});
+
+document.getElementById('backToIntroBtn').addEventListener('click', () => {
+  switchStage(letterStage, introMain);
+});
+
+document.getElementById('openCakeBtn').addEventListener('click', () => {
+  switchStage(letterStage, cakeStage);
+});
+
+document.getElementById('backToLetterBtn').addEventListener('click', () => {
+  switchStage(cakeStage, letterStage);
+});
+
+document.getElementById('skipBtn').addEventListener('click', () => {
+  clearTimeout(typingTimer);
+  const target = document.getElementById('typedText');
+  target.classList.remove('typing');
+  renderFormattedText(target, birthdayMessage);
+  document.getElementById('skipBtn').style.display = 'none';
+  document.getElementById('replayBtn').style.display = 'inline-block';
+  showCakeButtonOnce();
+});
+
+document.getElementById('replayBtn').addEventListener('click', () => {
+  startTyping();
+});
+
+const flameBtn = document.getElementById('blowCandle');
+const smokeEl = document.getElementById('smoke');
+const blowHint = document.getElementById('blowHint');
+const wishBox = document.getElementById('wishBox');
+const relightBtn = document.getElementById('relightBtn');
+const cakeCard = document.getElementById('birthdayCake');
+const celebrationLayer = document.getElementById('celebrationLayer');
+
+function triggerWishSparkles() {
+  celebrationLayer.textContent = '';
+  const symbols = ['♡', '✦', '✿', '♡', '✧'];
+  for (let i = 0; i < 16; i++) {
+    const item = document.createElement('span');
+    item.className = 'wish-float';
+    item.textContent = symbols[i % symbols.length];
+    const angle = ((i / 16) * Math.PI * 1.1) - (Math.PI * 0.55);
+    const dist = 75 + Math.random() * 95;
+    const wx = (Math.sin(angle) * dist).toFixed(0) + 'px';
+    const wy = (-Math.cos(angle) * dist - 35).toFixed(0) + 'px';
+    const wrot = ((Math.random() > 0.5 ? 1 : -1) * (12 + Math.random() * 24)).toFixed(0) + 'deg';
+    const wdur = (2.1 + Math.random() * 0.9).toFixed(2) + 's';
+    const wdelay = (Math.random() * 0.35).toFixed(2) + 's';
+
+    item.style.fontSize = (13 + Math.random() * 9).toFixed(0) + 'px';
+    item.style.setProperty('--wx', wx);
+    item.style.setProperty('--wy', wy);
+    item.style.setProperty('--wrot', wrot);
+    item.style.setProperty('--wdur', wdur);
+    item.style.setProperty('--wdelay', wdelay);
+    celebrationLayer.appendChild(item);
+  }
+}
+
+flameBtn.addEventListener('click', () => {
+  if (flameBtn.classList.contains('blown')) return;
+  flameBtn.classList.add('blown');
+  blowHint.style.display = 'none';
+  wishBox.classList.add('show');
+  relightBtn.classList.add('show');
+  cakeCard.classList.add('celebrating');
+  document.body.classList.add('wish-made');
+
+  smokeEl.classList.remove('rise');
+  void smokeEl.offsetWidth;
+  smokeEl.classList.add('rise');
+
+  triggerWishSparkles();
+});
+
+relightBtn.addEventListener('click', () => {
+  flameBtn.classList.remove('blown');
+  wishBox.classList.remove('show');
+  relightBtn.classList.remove('show');
+  cakeCard.classList.remove('celebrating');
+  document.body.classList.remove('wish-made');
+  celebrationLayer.textContent = '';
+  blowHint.style.display = 'block';
+});
+
+/* Original Gentle Piano Piece with Smooth Master Fade In & Fade Out */
+let ctx = null, masterGain = null, interval = null, stepTimer = null;
+let playing = false, fadingOut = false, isTransitioningAudio = false;
+
+const audioBtn = document.getElementById('audioToggle');
+const FADE_IN_SEC = 2.6;
+const FADE_OUT_MS = 1500;
+const MASTER_PEAK = 0.24;
+
+function updateAudioButton() {
+  audioBtn.textContent = playing && !fadingOut ? '♪ الموسيقى: شغالة' : '♪ الموسيقى: متوقفة';
+}
+
+/* Original waltz-like 3/4 gentle piano phrase (in C major / A minor warmth) */
+const pianoMeasures = [
+  { bass: 130.81, notes: [
+    { f: 523.25, d: 1.5, off: 0.00 },
+    { f: 659.25, d: 1.2, off: 0.52 },
+    { f: 783.99, d: 1.4, off: 1.04 }
+  ]},
+  { bass: 110.00, notes: [
+    { f: 659.25, d: 1.5, off: 0.00 },
+    { f: 587.33, d: 1.1, off: 0.52 },
+    { f: 523.25, d: 1.5, off: 1.04 }
+  ]},
+  { bass: 87.31, notes: [
+    { f: 440.00, d: 1.5, off: 0.00 },
+    { f: 523.25, d: 1.2, off: 0.52 },
+    { f: 659.25, d: 1.4, off: 1.04 }
+  ]},
+  { bass: 98.00, notes: [
+    { f: 587.33, d: 1.4, off: 0.00 },
+    { f: 493.88, d: 1.1, off: 0.52 },
+    { f: 392.00, d: 1.6, off: 1.04 }
+  ]},
+  { bass: 130.81, notes: [
+    { f: 523.25, d: 1.4, off: 0.00 },
+    { f: 783.99, d: 1.3, off: 0.52 },
+    { f: 880.00, d: 1.5, off: 1.04 }
+  ]},
+  { bass: 110.00, notes: [
+    { f: 783.99, d: 1.4, off: 0.00 },
+    { f: 659.25, d: 1.2, off: 0.52 },
+    { f: 587.33, d: 1.4, off: 1.04 }
+  ]},
+  { bass: 87.31, notes: [
+    { f: 523.25, d: 1.5, off: 0.00 },
+    { f: 440.00, d: 1.2, off: 0.52 },
+    { f: 392.00, d: 1.5, off: 1.04 }
+  ]},
+  { bass: 98.00, notes: [
+    { f: 493.88, d: 1.4, off: 0.00 },
+    { f: 587.33, d: 1.2, off: 0.52 },
+    { f: 523.25, d: 2.0, off: 1.04 }
+  ]}
+];
+
+function playPianoTone(freq, duration, when, peakLevel = 0.14, isBass = false) {
+  if (!ctx || !masterGain || fadingOut) return;
+
+  const overtone1 = ctx.createOscillator();
+  const overtone2 = ctx.createOscillator();
+  const toneGain = ctx.createGain();
+  const filter = ctx.createBiquadFilter();
+
+  overtone1.type = isBass ? 'sine' : 'triangle';
+  overtone2.type = 'sine';
+  overtone1.frequency.setValueAtTime(freq, when);
+  overtone2.frequency.setValueAtTime(freq * 2, when);
+
+  filter.type = 'lowpass';
+  filter.frequency.setValueAtTime(isBass ? 420 : 1950, when);
+  filter.frequency.exponentialRampToValueAtTime(isBass ? 180 : 620, when + duration);
+
+  const overtoneGain = ctx.createGain();
+  overtoneGain.gain.setValueAtTime(isBass ? 0.05 : 0.16, when);
+  overtoneGain.gain.exponentialRampToValueAtTime(0.0001, when + Math.min(duration, 0.7));
+
+  toneGain.gain.setValueAtTime(0.0001, when);
+  toneGain.gain.linearRampToValueAtTime(peakLevel, when + 0.022);
+  toneGain.gain.exponentialRampToValueAtTime(peakLevel * 0.45, when + duration * 0.45);
+  toneGain.gain.exponentialRampToValueAtTime(0.0001, when + duration);
+
+  overtone1.connect(filter);
+  overtone2.connect(overtoneGain);
+  overtoneGain.connect(filter);
+  filter.connect(toneGain);
+  toneGain.connect(masterGain);
+
+  overtone1.start(when);
+  overtone2.start(when);
+  overtone1.stop(when + duration + 0.05);
+  overtone2.stop(when + duration + 0.05);
+}
+
+function scheduleMeasure(measureIndex, startTime) {
+  const m = pianoMeasures[measureIndex % pianoMeasures.length];
+  playPianoTone(m.bass, 1.95, startTime, 0.13, true);
+  m.notes.forEach((n) => {
+    playPianoTone(n.f, n.d, startTime + n.off, 0.12, false);
+  });
+}
+
+function startMusic() {
+  if (isTransitioningAudio) return;
+  if (playing && !fadingOut) return;
+
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return;
+
+  isTransitioningAudio = true;
+  clearTimeout(stepTimer);
+  clearInterval(interval);
+
+  if (ctx) {
+    ctx.close().catch(() => {});
+    ctx = null;
+  }
+
+  ctx = new AudioCtx();
+  masterGain = ctx.createGain();
+  const now = ctx.currentTime;
+
+  masterGain.gain.setValueAtTime(0.0001, now);
+  masterGain.gain.linearRampToValueAtTime(MASTER_PEAK, now + FADE_IN_SEC);
+  masterGain.connect(ctx.destination);
+
+  if (ctx.state === 'suspended') {
+    ctx.resume().catch(() => {});
+  }
+
+  playing = true;
+  fadingOut = false;
+  updateAudioButton();
+
+  let measureIdx = 0;
+  const measureDurationSec = 1.65;
+
+  scheduleMeasure(measureIdx++, now + 0.05);
+
+  interval = setInterval(() => {
+    if (!playing || fadingOut || !ctx) return;
+    scheduleMeasure(measureIdx++, ctx.currentTime + 0.02);
+  }, measureDurationSec * 1000);
+
+  stepTimer = setTimeout(() => {
+    isTransitioningAudio = false;
+  }, 300);
+}
+
+function stopMusic() {
+  if (!playing || fadingOut || isTransitioningAudio) return;
+
+  isTransitioningAudio = true;
+  fadingOut = true;
+  updateAudioButton();
+
+  clearInterval(interval);
+  interval = null;
+
+  if (ctx && masterGain) {
+    const now = ctx.currentTime;
+    const currentVal = Math.max(0.0002, masterGain.gain.value || MASTER_PEAK);
+    masterGain.gain.cancelScheduledValues(now);
+    masterGain.gain.setValueAtTime(currentVal, now);
+    masterGain.gain.exponentialRampToValueAtTime(0.0001, now + FADE_OUT_MS / 1000);
+  }
+
+  const activeCtx = ctx;
+  ctx = null;
+  masterGain = null;
+
+  setTimeout(() => {
+    if (activeCtx) {
+      activeCtx.close().catch(() => {});
+    }
+    playing = false;
+    fadingOut = false;
+    isTransitioningAudio = false;
+    updateAudioButton();
+  }, FADE_OUT_MS + 60);
+}
+
+document.getElementById('fullscreenBtn').addEventListener('click', async () => {
+  try {
+    if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+    else await document.exitFullscreen();
+  } catch (err) {
+    // Full-screen may be unavailable in some embedded browsers.
+  }
+});
+
+document.getElementById('shareBtn').addEventListener('click', async () => {
+  const shareData = {
+    title: 'A Little Wish for Samar',
+    text: 'A little birthday wish made with love, just for Samar ♡',
+    url: window.location.href
+  };
+  try {
+    if (navigator.share) await navigator.share(shareData);
+    else if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(window.location.href);
+      document.getElementById('shareBtn').textContent = 'تم نسخ الرابط ✓';
+    } else {
+      window.prompt('انسخ الرابط وشاركه:', window.location.href);
+    }
+  } catch (err) {
+    if (err && err.name !== 'AbortError') {
+      window.prompt('انسخ الرابط وشاركه:', window.location.href);
+    }
+  }
+});
+
+audioBtn.addEventListener('click', () => {
+  if (playing && !fadingOut) stopMusic();
+  else startMusic();
+});
+</script>
+</body>
+</html>
